@@ -1,0 +1,4 @@
+# Tuỳ chọn: bật nhận diện YOLO thật (detect + pose).
+# Không có 2 file này ứng dụng vẫn chạy đầy đủ 3 luồng ở chế độ "Mô phỏng".
+-r requirements.txt
+ultralytics>=8.3

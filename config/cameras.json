@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "app": {
+    "demo_mode": true,
+    "fps_limit": 15,
+    "snapshot_dir": "C:\\Users\\PC\\Desktop\\camera canhbao\\snapshots",
+    "mqtt": {
+      "enabled": false,
+      "host": "localhost",
+      "port": 1883,
+      "username": "",
+      "password": "",
+      "command_topic": "home/actuators/{device}/cmd",
+      "sensor_topic": "home/sensors/#"
+    },
+    "telegram": {
+      "enabled": false,
+      "bot_token_env": "TELEGRAM_BOT_TOKEN",
+      "chat_id_env": "TELEGRAM_CHAT_ID"
+    },
+    "webhook_url": "",
+    "models": {
+      "pose": "models/yolo11n-pose.pt",
+      "detect": "models/yolo11n.pt"
+    }
+  },
+  "cameras": [
+    {
+      "id": "balcony",
+      "name": "Ban công / Cầu thang",
+      "pipeline": "child_danger",
+      "enabled": true,
+      "source": {
+        "type": "file",
+        "value": "C:/Users/PC/Videos/Trộm leo rào , trèo tường luôn , gan thật... - YouTube - Google Chrome 2026-11-22 22-00-11.mp4",
+        "fps": 15
+      },
+      "zones": {
+        "danger_zone": []
+      },
+      "params": {
+        "safe_radius_m": 1.1,
+        "alert_delay_s": 1.4,
+        "cooldown_s": 71,
+        "child_height_m": 0.95,
+        "adult_height_m": 1.7,
+        "alarm_enabled": true,
+        "notify_enabled": true,
+        "fallback_m_per_px": 0.0045,
+        "alarm_device": "living_room_speaker",
+        "alert_on_all_persons": false
+      }
+    },
+    {
+      "id": "drying",
+      "name": "Sân phơi",
+      "pipeline": "rain_clothes",
+      "enabled": true,
+      "source": {
+        "type": "demo",
+        "value": "rain",
+        "fps": 15
+      },
+      "zones": {
+        "drying_zone": [
+          [
+            0.05,
+            0.06
+          ],
+          [
+            0.7,
+            0.06
+          ],
+          [
+            0.7,
+            0.55
+          ],
+          [
+            0.05,
+            0.55
+          ]
+        ]
+      },
+      "params": {
+        "min_clothes": 1,
+        "brightness_threshold": 80.0,
+        "auto_action": true,
+        "notify_enabled": true,
+        "cooldown_s": 60.0,
+        "sensor_timeout_s": 30.0,
+        "fallback_m_per_px": 0.0045,
+        "retract_device": "balcony_dryer"
+      }
+    },
+    {
+      "id": "medicine",
+      "name": "Bàn uống nước",
+      "pipeline": "medicine",
+      "enabled": true,
+      "source": {
+        "type": "demo",
+        "value": "medicine",
+        "fps": 15
+      },
+      "zones": {
+        "medicine_zone": [
+          [
+            0.28,
+            0.52
+          ],
+          [
+            0.78,
+            0.52
+          ],
+          [
+            0.78,
+            0.96
+          ],
+          [
+            0.28,
+            0.96
+          ]
+        ]
+      },
+      "params": {
+        "slots": [
+          {
+            "name": "Sáng",
+            "start": "07:00",
+            "end": "08:00"
+          },
+          {
+            "name": "Trưa",
+            "start": "12:00",
+            "end": "13:00"
+          },
+          {
+            "name": "Tối",
+            "start": "19:00",
+            "end": "20:00"
+          }
+        ],
+        "grace_min": 15,
+        "behavior_window_s": 3.0,
+        "notify_enabled": true,
+        "fallback_m_per_px": 0.0045
+      }
+    }
+  ]
+}
